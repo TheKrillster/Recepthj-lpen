@@ -42,12 +42,16 @@ jobs:
         run: gradle :app:assembleRelease --no-daemon
 
       - name: Döp om APK
-        run: cp "${{ env.PROJ }}/app/build/outputs/apk/release/app-release.apk" Recepthjalpen-${{ github.run_number }}.apk
+        run: |
+          cp "${{ env.PROJ }}/app/build/outputs/apk/release/app-release.apk" Recepthjalpen-${{ github.run_number }}.apk
+          cp "${{ env.PROJ }}/app/build/outputs/apk/release/app-release.apk" Recepthjalpen.apk
 
       - name: Publicera release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Recepthjälpen 1.0.${{ github.run_number }}
-          files: Recepthjalpen-${{ github.run_number }}.apk
+          files: |
+            Recepthjalpen-${{ github.run_number }}.apk
+            Recepthjalpen.apk
           make_latest: true
